@@ -1,0 +1,203 @@
+<ion-header>
+  <ion-toolbar lines="none">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/abastecimento-proprio-pesquisa"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Abastecimento Próprio - Edição</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid class="ion-padding">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" sizeMd="10" sizeLg="8">
+        <div class="formCard">
+          <form [formGroup]="form">
+
+            <!-- Requisição -->
+            <ion-item class="formItem" lines="none">
+              <ion-label position="stacked">Requisição</ion-label>
+              <ion-input formControlName="requisicao" placeholder="Digite o número"></ion-input>
+            </ion-item>
+
+            <!-- Origem / Tanque -->
+            <ion-item class="formItem" lines="none">
+              <ion-label position="stacked">Origem / Tanque</ion-label>
+              <ion-select placeholder="Selecione" formControlName="origemId" interface="popover">
+                <ion-select-option *ngFor="let o of origens" [value]="o.id">{{ o.descricao }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <!-- Equipamento -->
+            <ion-item class="formItem" lines="none">
+              <ion-label position="stacked">Equipamento</ion-label>
+              <ion-select placeholder="Selecione" formControlName="equipamentoId" interface="popover">
+                <ion-select-option *ngFor="let e of equipamentos" [value]="e.id">{{ e.descricao }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <!-- Data -->
+            <ion-item class="formItem clickable" lines="none" (click)="abrirData()">
+              <ion-label position="stacked">Data</ion-label>
+              <ion-input
+                readonly
+                [value]="form.value.data ? (form.value.data | date:'dd/MM/yyyy') : ''"
+                placeholder="Selecione a data">
+              </ion-input>
+            </ion-item>
+
+            <!-- Bomba/Bico e Destino -->
+            <div class="twoCol">
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Bomba / Bico</ion-label>
+                <ion-select placeholder="Selecione" formControlName="bombaBicoId" interface="popover">
+                  <ion-select-option *ngFor="let b of bombasBicos" [value]="b.id">{{ b.descricao }}</ion-select-option>
+                </ion-select>
+              </ion-item>
+
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Destino</ion-label>
+                <ion-select placeholder="Selecione" formControlName="destinoId" interface="popover">
+                  <ion-select-option *ngFor="let d of destinos" [value]="d.id">{{ d.descricao }}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </div>
+
+            <!-- Empreendimento e Etapa -->
+            <div class="twoCol">
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Empreendimento</ion-label>
+                <ion-input formControlName="empreendimento" placeholder="Código/descrição"></ion-input>
+              </ion-item>
+
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Etapa</ion-label>
+                <ion-select placeholder="Selecione" formControlName="etapaId" interface="popover">
+                  <ion-select-option *ngFor="let e of etapas" [value]="e.id">{{ e.descricao }}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </div>
+
+            <!-- Odômetro -->
+            <div class="twoCol">
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Odômetro Atual</ion-label>
+                <ion-input type="number" inputmode="decimal" formControlName="odometroAtual"></ion-input>
+              </ion-item>
+
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Odômetro Abastecimento</ion-label>
+                <ion-input type="number" inputmode="decimal" formControlName="odometroAbastecimento"></ion-input>
+              </ion-item>
+            </div>
+
+            <!-- Horímetro -->
+            <div class="twoCol">
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Horímetro Atual</ion-label>
+                <ion-input type="number" inputmode="decimal" formControlName="horimetroAtual"></ion-input>
+              </ion-item>
+
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Horímetro</ion-label>
+                <ion-input type="number" inputmode="decimal" formControlName="horimetro"></ion-input>
+              </ion-item>
+            </div>
+
+            <!-- Insumo -->
+            <ion-item class="formItem" lines="none">
+              <ion-label position="stacked">Insumo</ion-label>
+              <ion-select placeholder="Selecione" formControlName="insumoId" interface="popover">
+                <ion-select-option *ngFor="let i of insumos" [value]="i.id">{{ i.descricao }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <!-- Quantidade e No. Bomba -->
+            <div class="threeCol">
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Quantidade</ion-label>
+                <ion-input type="number" inputmode="decimal" formControlName="quantidade" placeholder="0,000"></ion-input>
+              </ion-item>
+
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">No. Bomba Inicial</ion-label>
+                <ion-input type="number" inputmode="decimal" formControlName="noBombaInicial"></ion-input>
+              </ion-item>
+
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">No. Bomba Final</ion-label>
+                <ion-input type="number" inputmode="decimal" formControlName="noBombaFinal"></ion-input>
+              </ion-item>
+            </div>
+
+            <!-- Pessoas -->
+            <div class="twoCol">
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Motorista / Operador</ion-label>
+                <ion-input formControlName="motoristaOperador"></ion-input>
+              </ion-item>
+
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Colaborador / Frentista</ion-label>
+                <ion-input formControlName="colaboradorFrentista"></ion-input>
+              </ion-item>
+            </div>
+
+            <!-- Hora e Bloco -->
+            <div class="twoCol">
+              <ion-item class="formItem clickable" lines="none" (click)="abrirHora()">
+                <ion-label position="stacked">Hora Abastecimento</ion-label>
+                <ion-input
+                  readonly
+                  [value]="form.value.horaAbastecimento ? (form.value.horaAbastecimento | date:'HH:mm') : ''"
+                  placeholder="Selecionar hora">
+                </ion-input>
+              </ion-item>
+
+              <ion-item class="formItem" lines="none">
+                <ion-label position="stacked">Bloco</ion-label>
+                <ion-select placeholder="Selecione" formControlName="blocoId" interface="popover">
+                  <ion-select-option *ngFor="let b of blocos" [value]="b.id">{{ b.descricao }}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </div>
+
+            <!-- Observação -->
+            <ion-item class="formItem" lines="none">
+              <ion-label position="stacked">Observação</ion-label>
+              <ion-textarea formControlName="observacao" rows="3" autoGrow="true" placeholder="Digite aqui..."></ion-textarea>
+            </ion-item>
+
+            <!-- Modais de Data e Hora -->
+            <ion-modal [isOpen]="showData" (didDismiss)="fecharModal()" [keepContentsMounted]="true" class="date-modal">
+              <ng-template>
+                <ion-content class="ion-padding">
+                  <ion-datetime presentation="date" (ionChange)="onDataPicked($event)"></ion-datetime>
+                  <ion-button expand="block" class="greenBtn" (click)="fecharModal()">OK</ion-button>
+                </ion-content>
+              </ng-template>
+            </ion-modal>
+
+            <ion-modal [isOpen]="showHora" (didDismiss)="fecharModal()" [keepContentsMounted]="true" class="date-modal">
+              <ng-template>
+                <ion-content class="ion-padding">
+                  <ion-datetime presentation="time" (ionChange)="onHoraPicked($event)"></ion-datetime>
+                  <ion-button expand="block" class="greenBtn" (click)="fecharModal()">OK</ion-button>
+                </ion-content>
+              </ng-template>
+            </ion-modal>
+
+          </form>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button class="greenBtn" expand="block" (click)="confirmar()">
+      Confirmar
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

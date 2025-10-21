@@ -1,0 +1,52 @@
+<ion-header >
+  <ion-toolbar lines="none">
+    <ion-grid>
+      <ion-row class="ion-justify-content-center">
+        <ion-col size="7">
+          <div class="logo">
+            <img id="logo-login" src="../../assets/whiteLogo.svg" />
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div style="height: 40px;"></div>
+  <ion-grid class="ion-no-padding">
+
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="5" style="padding-right: 10px;">
+        <ion-button class="menuBtn ion-text-capitalize" expand="block"
+                    (click)="router.navigateByUrl('/tabs/home')">
+          Requisição de<br/>Compra
+        </ion-button>
+      </ion-col>
+
+      <ion-col size="5" style="padding-left: 10px;">
+        <ion-button class="menuBtn ion-text-capitalize" expand="block"
+                    (click)="router.navigateByUrl('/tabs/home-estoque')">
+          Estoque
+        </ion-button>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="ion-justify-content-center" style="margin-top: 12px;">
+      <ion-col size="5" style="padding-right: 10px;">
+        <ion-button class="menuBtn ion-text-capitalize" expand="block"
+                    (click)="router.navigateByUrl('/tabs/os-home')">
+          Ordem&nbsp;de<br/>Serviço
+        </ion-button>
+      </ion-col>
+
+      <ion-col size="5" style="padding-left: 10px;">
+        <ion-button class="menuBtn ion-text-capitalize" expand="block"
+                    (click)="router.navigateByUrl('/tabs/abastecimento')">
+          Abastecimento
+        </ion-button>
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+</ion-content>

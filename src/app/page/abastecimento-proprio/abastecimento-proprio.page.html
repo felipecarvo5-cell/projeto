@@ -1,0 +1,113 @@
+<ion-header>
+  <ion-toolbar lines="none">
+    <ion-buttons slot="start">
+   
+    </ion-buttons>
+
+    <ion-title>Abastecimento Próprio</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button color="success" class="greenBtn small" routerLink="/tabs/abastecimento-proprio-edicao">NOVO</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid class="ion-padding">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" sizeMd="10" sizeLg="8">
+        <div class="formCard">
+          <form [formGroup]="form">
+
+            <ion-item class="formItem" lines="none">
+              <ion-label position="stacked">Origem / Tanque</ion-label>
+              <ion-select placeholder="Selecione" formControlName="origemId" interface="popover">
+                <ion-select-option *ngFor="let o of origens" [value]="o.id">
+                  {{ o.descricao }}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item class="formItem" lines="none">
+              <ion-label position="stacked">Equipamento</ion-label>
+              <ion-select placeholder="Selecione" formControlName="equipamentoId" interface="popover">
+                <ion-select-option *ngFor="let e of equipamentos" [value]="e.id">
+                  {{ e.descricao }}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <!-- Data Inicial -->
+            <ion-item class="formItem clickable" lines="none" (click)="openDate('ini')">
+              <ion-label position="stacked">Data Inicial</ion-label>
+              <ion-input
+                readonly
+                [value]="form.value.dataInicial ? (form.value.dataInicial | date:'dd/MM/yyyy') : ''"
+                placeholder="Selecione uma data">
+              </ion-input>
+            </ion-item>
+
+            <!-- Data Final -->
+            <ion-item class="formItem clickable" lines="none" (click)="openDate('fim')">
+              <ion-label position="stacked">Data Final</ion-label>
+              <ion-input
+                readonly
+                [value]="form.value.dataFinal ? (form.value.dataFinal | date:'dd/MM/yyyy') : ''"
+                placeholder="Selecione uma data">
+              </ion-input>
+            </ion-item>
+
+            <!-- Modais dos calendários -->
+
+            <!-- Modal Data Inicial -->
+            <ion-modal
+              [isOpen]="showDtIni"
+              (didDismiss)="showDtIni=false"
+              [keepContentsMounted]="true"
+              class="date-modal">
+              <ng-template>
+                <ion-content class="ion-padding">
+                  <ion-datetime
+                    presentation="date"
+                    [value]="form.value.dataInicial"
+                    (ionChange)="onDatePicked($event, 'ini')"
+                    color="light">
+                  </ion-datetime>
+                  <ion-button expand="block" class="greenBtn" (click)="closeDate()">OK</ion-button>
+                </ion-content>
+              </ng-template>
+            </ion-modal>
+
+            <!-- Modal Data Final -->
+            <ion-modal
+              [isOpen]="showDtFim"
+              (didDismiss)="showDtFim=false"
+              [keepContentsMounted]="true"
+              class="date-modal">
+              <ng-template>
+                <ion-content class="ion-padding">
+                  <ion-datetime
+                    presentation="date"
+                    [value]="form.value.dataFinal"
+                    (ionChange)="onDatePicked($event, 'fim')"
+                    color="light">
+                  </ion-datetime>
+                  <ion-button expand="block" class="greenBtn" (click)="closeDate()">OK</ion-button>
+                </ion-content>
+              </ng-template>
+            </ion-modal>
+
+          </form>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button class="greenBtn" expand="block" (click)="onPesquisar()">
+      PESQUISAR
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

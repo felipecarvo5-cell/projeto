@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-toolbar lines="none">
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="voltarFiltros()">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Abastecimento Próprio - Pesquisa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid class="ion-padding">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" sizeMd="11" sizeLg="9">
+
+        <ng-container *ngIf="resultados?.length; else vazio">
+          <ion-card class="resultCard" *ngFor="let r of resultados">
+            <ion-card-content>
+              <div class="linha topo">
+                <div class="esq">
+                  <div class="rotulo">Número Requisição:</div>
+                  <div class="valor negrito">{{ r.numeroRequisicao }}</div>
+                </div>
+                <div class="dir status" [class.pendente]="r.status==='Não concluída'">
+                  {{ r.status }}
+                </div>
+              </div>
+
+              <div class="linha">
+                <div class="rotulo">Empreendimento:</div>
+                <div class="valor">{{ r.empreendimento }}</div>
+              </div>
+
+              <div class="linha">
+                <div class="rotulo">Equipamento:</div>
+                <div class="valor">{{ r.equipamento }}</div>
+              </div>
+
+              <div class="linha">
+                <div class="rotulo">Bomba/Bico:</div>
+                <div class="valor">{{ r.bombaBico }}</div>
+              </div>
+
+              <div class="linha">
+                <div class="rotulo">Destino:</div>
+                <div class="valor">{{ r.destino }}</div>
+              </div>
+
+              <div class="linha">
+                <div class="rotulo">Data:</div>
+                <div class="valor">{{ formatDate(r.data) }}</div>
+              </div>
+
+              <div class="linha" *ngIf="r.observacao">
+                <div class="rotulo">Observação:</div>
+                <div class="valor">{{ r.observacao }}</div>
+              </div>
+
+              <ion-button class="greenBtn outline" expand="block" (click)="verDetalhes(r)">
+                VER DETALHES
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ng-container>
+
+        <ng-template #vazio>
+          <div class="empty">
+            Nenhum resultado encontrado para o período selecionado.
+          </div>
+        </ng-template>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

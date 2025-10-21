@@ -1,0 +1,55 @@
+.formCard {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: saturate(140%) blur(2px);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  padding: 16px;
+}
+
+.formItem {
+  --background: transparent;
+  --inner-padding-top: 10px;
+  --inner-padding-bottom: 10px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.formItem.clickable { cursor: pointer; }
+
+ion-label { color: #E6F3F9; font-weight: 700; margin-bottom: 6px; }
+ion-input, ion-textarea, ion-select { color: #fff; }
+
+/* Grids para 2 e 3 colunas responsivas */
+.twoCol {
+  display: grid; gap: 14px; grid-template-columns: 1fr;
+  @media (min-width: 768px) { grid-template-columns: 1fr 1fr; }
+}
+.threeCol {
+  display: grid; gap: 14px; grid-template-columns: 1fr;
+  @media (min-width: 992px) { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* Botão verde padrão */
+.greenBtn {
+  --border-radius: 9px;
+  --background: linear-gradient(180deg, #2CBC63 0%, #25AD59 100%);
+  color: #fff;
+  font-weight: 700;
+  height: 48px;
+  box-shadow: 0 10px 20px rgba(37,173,89,0.25);
+}
+
+/* Modal de data/hora */
+.date-modal::part(content) {
+  background: #ffffff;
+  border-radius: 16px;
+  max-width: 380px;
+  margin: auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.date-modal ion-datetime { color: #000; }
+.date-modal ion-button { margin-top: 8px; }
+
+ion-toolbar { --border-width: 0; }
